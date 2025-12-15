@@ -2,26 +2,25 @@ import pandas as pd
 
 def get_display_options():
     """
-    Returns dictionaries to map User-Friendly text to Model Codes.
-    Edit these to match your actual dataset documentation!
+    Returns mappings for the 'Earthquake Magnitude, Damage and Impact' dataset.
     """
     options = {
         'foundation': {
-            'Mud Mortar - Stone': 'r', 
+            'Mud Mortar - Stone/Brick': 'r', 
             'Bamboo / Timber': 'w',
-            'Cement - Stone': 'u',
-            'Reinforced Concrete': 'i',
+            'Cement Mortar - Stone/Brick': 'u',
+            'Reinforced Concrete (RC)': 'i',
             'Other': 'h'
         },
         'roof': {
-            'Bamboo / Timber - Heavy': 'n',
-            'Bamboo / Timber - Light': 'q',
-            'Reinforced Concrete': 'x'
+            'Bamboo / Timber - Light Roof': 'n',
+            'Bamboo / Timber - Heavy Roof': 'q',
+            'Reinforced Concrete (RC)': 'x'
         },
         'ground': {
             'Mud': 'f',
             'Brick / Stone': 'x',
-            'Reinforced Concrete': 'v',
+            'Reinforced Concrete (RC)': 'v',
             'Timber': 'z',
             'Other': 'm'
         }
@@ -29,9 +28,4 @@ def get_display_options():
     return options
 
 def format_input_for_model(user_input_dict):
-    """
-    Optional: Add any logic here to scale numbers if your model needs it.
-    (e.g., if you used StandardScaler during training, apply it here).
-    """
-    # For now, just return as a DataFrame
     return pd.DataFrame([user_input_dict])
