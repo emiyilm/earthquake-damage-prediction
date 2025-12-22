@@ -1,3 +1,4 @@
+import os
 import pickle
 import pandas as pd
 import numpy as np
@@ -25,7 +26,7 @@ def load_system():
 
 def make_prediction(user_input_df):
     """
-    Bridges the gap between the App (6 inputs) and the Model (40+ inputs).
+    Takes user input from Streamlit and returns damage grade (1–3).
     """
     try:
         # 1. Load the System
@@ -63,6 +64,7 @@ def make_prediction(user_input_df):
             'count_families': 1,
             'height_percentage': 5,
         }
+
         for col, val in defaults.items():
             input_data[col] = val
             
@@ -72,8 +74,7 @@ def make_prediction(user_input_df):
                    'plan_configuration', 'legal_ownership_status']
         
         for col in cat_cols:
-            if col in input_data.columns:
-                input_data[col] = input_data[col].astype('category')
+            input_data[col] = input_data[col].astype('category')
 
         # 4. PREDICT
         # Ensure we only pass columns the model actually wants

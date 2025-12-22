@@ -86,7 +86,7 @@ with tab1:
         input_data = {
             'age': age,
             'count_floors_pre_eq': floors,
-            'area_percentage': area,
+            'plinth_area_sq_ft': area,   # UPDATED
             'foundation_type': options['foundation'][foundation_label],
             'roof_type': options['roof'][roof_label],
             'ground_floor_type': options['ground'][ground_label]
@@ -101,7 +101,7 @@ with tab1:
             else:
                 st.divider()
                 col1, col2 = st.columns([1, 2])
-                
+
                 with col1:
                     if grade >= 4:
                         st.error(f"## Derece {grade}\n**Ağır Yıkım**")
@@ -119,6 +119,7 @@ with tab1:
                     * **G4:** Ciddi yapısal çökme riski.
                     * **G5:** Tamamen yıkım.
                     """)
+
     else:
         st.info("👈 Lütfen başlamak için yan menüden bina özelliklerini giriniz.")
 
@@ -130,7 +131,7 @@ with tab2:
             'Metrik': ['Yaş (Yıl)', 'Kat (x10)', 'Alan (%)'],
             'Değer': [age, floors * 10, area] 
         })
-        
+
         chart = alt.Chart(chart_data).mark_bar().encode(
             x='Metrik',
             y='Değer',
