@@ -3,9 +3,9 @@ import pandas as pd
 import sys
 import os
 import altair as alt
+import base64
 
 # --- PATH SETUP ---
-# This ensures we can import from the 'src' folder
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 sys.path.append(parent_dir)
@@ -15,43 +15,74 @@ try:
     from src.predict import make_prediction
     from src.preprocess import get_display_options
 except ImportError as e:
-    st.error(f"⚠️ Project Setup Error: {e}")
+    st.error(f"⚠️ Proje Kurulum Hatası: {e}")
     st.stop()
 
 # --- PAGE CONFIG ---
-st.set_page_config(page_title="Earthquake Damage Predictor", page_icon="🏚️", layout="wide")
+st.set_page_config(page_title="eQuakeDamage", page_icon="🏚️", layout="wide")
 
-st.title("🏚️ Earthquake Damage Prediction")
-st.markdown("Predict damage grades based on building characteristics (Dataset: 2015 Gorkha Earthquake).")
+def get_img_as_base64(file_path):
+    """
+    Converts a local image file to a base64 string so it can be shown in HTML.
+    """
+    try:
+        with open(file_path, "rb") as f:
+            data = f.read()
+        return base64.b64encode(data).decode()
+    except FileNotFoundError:
+        return None
+
+
+# ==========================================
+# 🏗️ APP LOGIC
+# ==========================================
+icon_path = os.path.join(current_dir, "icon.png")
+icon_base64 = get_img_as_base64(icon_path)
+
+if icon_base64:
+    # If local file exists, use it
+    icon_html = f'<img src="data:image/png;base64,{icon_base64}" width="50" style="vertical-align: -10px; margin-right: 10px;">'
+else:
+    # Fallback to online URL if file is missing
+    icon_html = '<img src="https://cdn-icons-png.flaticon.com/512/2647/2647313.png" width="45" style="vertical-align: -5px;">'
+
+st.markdown(
+    f"""
+    # {icon_html} eQuakeDamage
+    """, 
+    unsafe_allow_html=True
+)
+
+st.header("Deprem Hasar Tespit Modeli")
+st.markdown("**Bina özelliklerine göre hasar seviyelerini tahmin eder**")
 
 # --- SIDEBAR INPUTS ---
 with st.sidebar:
-    st.header("Building Details")
+    st.header("Bina Detayları")
     
     with st.form("input_form"):
         # 1. Numeric Inputs
-        age = st.slider("Building Age (Years)", 0, 100, 15)
-        floors = st.number_input("Number of Floors", min_value=1, max_value=9, value=2)
-        area = st.slider("Plinth Area (sq. ft %)", 0, 100, 20)
+        age = st.slider("Bina Yaşı (Yıl)", 0, 100, 15)
+        floors = st.number_input("Kat Sayısı", min_value=1, max_value=9, value=2)
+        area = st.slider("Taban Alanı (%)", 0, 100, 20)
         
         st.markdown("---")
         
-        # 2. Categorical Inputs (Using the Helper File)
+        # 2. Categorical Inputs
         options = get_display_options()
         
-        foundation_label = st.selectbox("Foundation Type", options['foundation'].keys())
-        roof_label = st.selectbox("Roof Type", options['roof'].keys())
-        ground_label = st.selectbox("Ground Floor Type", options['ground'].keys())
+        foundation_label = st.selectbox("Temel Türü", options['foundation'].keys())
+        roof_label = st.selectbox("Çatı Türü", options['roof'].keys())
+        ground_label = st.selectbox("Zemin Kat Türü", options['ground'].keys())
         
-        submitted = st.form_submit_button("Predict Damage Grade", use_container_width=True)
+        submitted = st.form_submit_button("Hasar Seviyesini Tahmin Et", use_container_width=True)
 
 # --- MAIN PAGE TABS ---
-tab1, tab2, tab3 = st.tabs(["📊 Prediction", "📈 Building Profile", "ℹ️ About"])
+tab1, tab2, tab3 = st.tabs(["📊 Tahmin", "📈 Bina Profili", "ℹ️ Hakkında"])
 
 # --- TAB 1: PREDICTION ---
 with tab1:
     if submitted:
-        # Convert User-Friendly Labels back to Dataset Codes
         input_data = {
             'age': age,
             'count_floors_pre_eq': floors,
@@ -61,75 +92,66 @@ with tab1:
             'ground_floor_type': options['ground'][ground_label]
         }
         
-        # Make Prediction
-        with st.spinner("Processing LightGBM model..."):
+        with st.spinner("Yapay Zeka Modeli Çalışıyor..."):
             grade = make_prediction(pd.DataFrame([input_data]))
 
-            # Error Handling
             if isinstance(grade, str) and "Error" in grade:
-                 st.error(f"**Prediction Failed:**\n{grade}")
-                 st.warning("Ensure you have installed lightgbm: `pip install lightgbm`")
+                st.error(f"**Tahmin Başarısız Oldu:**\n{grade}")
+                st.warning("lightgbm kütüphanesinin yüklü olduğundan emin olun: `pip install lightgbm`")
             else:
                 st.divider()
                 col1, col2 = st.columns([1, 2])
                 
                 with col1:
-                    # Dynamic Color based on result (5-Grade Scale)
                     if grade >= 4:
-                        st.error(f"## Grade {grade}\n**Severe Destruction**")
+                        st.error(f"## Derece {grade}\n**Ağır Yıkım**")
                     elif grade == 3:
-                        st.warning(f"## Grade {grade}\n**Heavy Damage**")
+                        st.warning(f"## Derece {grade}\n**Ciddi Hasar**")
                     else:
-                        st.success(f"## Grade {grade}\n**Low/Moderate Damage**")
+                        st.success(f"## Derece {grade}\n**Düşük/Orta Hasar**")
                 
                 with col2:
                     st.info("""
-                    **Grade Scale (G1-G5):**
-                    * **G1:** No damage.
-                    * **G2:** Minor cracks.
-                    * **G3:** Moderate structural damage.
-                    * **G4:** Severe structural failure.
-                    * **G5:** Total collapse.
+                    **Derece Ölçeği (G1-G5):**
+                    * **G1:** Hasar yok.
+                    * **G2:** Küçük çatlaklar.
+                    * **G3:** Orta seviye yapısal hasar.
+                    * **G4:** Ciddi yapısal çökme riski.
+                    * **G5:** Tamamen yıkım.
                     """)
     else:
-        st.info("👈 Please define the building parameters in the sidebar to start.")
+        st.info("👈 Lütfen başlamak için yan menüden bina özelliklerini giriniz.")
 
 # --- TAB 2: VISUALS ---
 with tab2:
-    st.subheader("Building Characteristics Profile")
+    st.subheader("Bina Özellik Profili")
     if submitted:
-        # Create a DataFrame for the chart
         chart_data = pd.DataFrame({
-            'Metric': ['Age (Years)', 'Floors (x10)', 'Area (%)'],
-            'Value': [age, floors * 10, area] 
+            'Metrik': ['Yaş (Yıl)', 'Kat (x10)', 'Alan (%)'],
+            'Değer': [age, floors * 10, area] 
         })
         
         chart = alt.Chart(chart_data).mark_bar().encode(
-            x='Metric',
-            y='Value',
-            color=alt.Color('Metric', legend=None),
-            tooltip=['Metric', 'Value']
+            x='Metrik',
+            y='Değer',
+            color=alt.Color('Metrik', legend=None),
+            tooltip=['Metrik', 'Değer']
         ).properties(height=400)
         
-        st.altair_chart(chart, use_container_width=True)
-        st.caption("*Note: Floor count is multiplied by 10 for better visibility on the graph.")
+        st.altair_chart(chart.interactive(), use_container_width=True)
+        st.caption("*Not: Grafikte daha iyi görünebilmesi için kat sayısı 10 ile çarpılmıştır.")
     else:
-        st.write("Submit the form in the sidebar to see the visual profile.")
+        st.write("Profili görmek için formu gönderin.")
 
 # --- TAB 3: ABOUT ---
 with tab3:
     st.markdown("""
-    ### About this Tool
-    This application predicts the structural damage grade of a building caused by an earthquake.
-    It is trained using **LightGBM** on the **2015 Gorkha Earthquake** dataset.
+    ### Bu Araç Hakkında
+    Bu uygulama, bir binanın deprem nedeniyle görebileceği yapısal hasar derecesini tahmin eder.
+    **2015 Gorkha Depremi** veri seti üzerinde **LightGBM** kullanılarak eğitilmiştir.
     
-    #### The Data Codes
-    The model uses specific codes to represent materials:
-    * **Foundation:** `r` (Mud Mortar-Stone), `w` (Bamboo), `i` (RC), etc.
-    * **Roof:** `n` (Bamboo/Timber-Light), `q` (Bamboo/Timber-Heavy), `x` (RC).
-    * **Ground Floor:** `f` (Mud), `v` (RC), `x` (Brick/Stone).
-    
-    #### Credits
-    * **Dataset:** DrivenData / Kaggle (Arashnic)
-    * **Model:** LightGBM Gradient Boosting Machine
+    #### Veri Kodları
+    * **Temel:** `r` (Çamur Harcı-Taş), `w` (Bambu), `i` (Betonarme), vb.
+    * **Çatı:** `n` (Bambu/Kereste-Hafif), `q` (Bambu/Kereste-Ağır), `x` (Betonarme).
+    * **Zemin Kat:** `f` (Çamur), `v` (Betonarme), `x` (Tuğla/Taş).
     """)

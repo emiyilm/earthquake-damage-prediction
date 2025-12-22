@@ -1,28 +1,25 @@
 import pandas as pd
 
 def get_display_options():
-    """
-    Returns mappings for the 'Earthquake Magnitude, Damage and Impact' dataset.
-    """
     options = {
         'foundation': {
-            'Mud Mortar - Stone/Brick': 'r', 
-            'Bamboo / Timber': 'w',
-            'Cement Mortar - Stone/Brick': 'u',
-            'Reinforced Concrete (RC)': 'i',
-            'Other': 'h'
+            'Çamur Harcı - Taş/Tuğla': 'r', 
+            'Bambu / Kereste': 'w',
+            'Çimento Harcı - Taş/Tuğla': 'u',
+            'Betonarme (RC)': 'i',
+            'Diğer': 'h'
         },
         'roof': {
-            'Bamboo / Timber - Light Roof': 'n',
-            'Bamboo / Timber - Heavy Roof': 'q',
-            'Reinforced Concrete (RC)': 'x'
+            'Bambu / Kereste - Hafif Çatı': 'n',
+            'Bambu / Kereste - Ağır Çatı': 'q',
+            'Betonarme (RC)': 'x'
         },
         'ground': {
-            'Mud': 'f',
-            'Brick / Stone': 'x',
-            'Reinforced Concrete (RC)': 'v',
-            'Timber': 'z',
-            'Other': 'm'
+            'Çamur': 'f',
+            'Tuğla / Taş': 'x',
+            'Betonarme (RC)': 'v',
+            'Kereste': 'z',
+            'Diğer': 'm'
         }
     }
     return options
