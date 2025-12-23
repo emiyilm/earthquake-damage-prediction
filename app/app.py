@@ -5,16 +5,14 @@ import os
 import base64
 import altair as alt
 
-# ==========================================
+
 # PATH SETUP
-# ==========================================
 current_dir = os.path.dirname(os.path.abspath(__file__))
 parent_dir = os.path.dirname(current_dir)
 sys.path.append(parent_dir)
 
-# ==========================================
+
 # IMPORTS
-# ==========================================
 try:
     from src.predict import make_prediction
     from src.preprocess import get_display_options
@@ -22,18 +20,16 @@ except ImportError as e:
     st.error(f"⚠️ Proje Kurulum Hatası: {e}")
     st.stop()
 
-# ==========================================
+
 # PAGE CONFIG
-# ==========================================
 st.set_page_config(
     page_title="eQuakeDamage",
     page_icon="🏚️",
     layout="wide"
 )
 
-# ==========================================
+
 # UTILS
-# ==========================================
 def get_img_as_base64(path):
     try:
         with open(path, "rb") as f:
@@ -41,9 +37,8 @@ def get_img_as_base64(path):
     except:
         return None
 
-# ==========================================
+
 # STYLING
-# ==========================================
 icon_path = os.path.join(current_dir, "icon.png")
 bg_path = os.path.join(current_dir, "background.png")
 
@@ -83,11 +78,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown("### Deprem Hasar Tahmin Sistemi (LightGBM)")
+st.markdown("### Deprem Hasar Tahmin Sistemi")
 
-# ==========================================
+
 # SIDEBAR INPUTS
-# ==========================================
 with st.sidebar:
     st.header("🏗️ Bina Bilgileri")
 
@@ -114,25 +108,22 @@ with st.sidebar:
 
         submitted = st.form_submit_button("Hasar Tahmini Yap", use_container_width=True)
 
-# ==========================================
+
 # MAIN TABS
-# ==========================================
 tab1, tab2, tab3 = st.tabs(["📊 Tahmin", "📈 Profil", "ℹ️ Hakkında"])
 
-# ==========================================
+
 # TAB 1: PREDICTION
-# ==========================================
 with tab1:
     if not submitted:
         st.info("🡰 Tahmin yapmak için sol menüyü doldurun.")
     else:
-        # --- Physics-based intensity ---
         shaking_intensity = magnitude / (distance + 10)
-        # m² → ft² dönüşümü (MODEL İÇİN)
+        # m² → ft² dönüşümü
         area_sq_ft = area_m2 * 10.7639
 
 
-        # --- Model input (MUST MATCH TRAINING) ---
+        # Model input 
         input_data = pd.DataFrame([{
             "age_building": age,
             "count_floors_pre_eq": floors,
@@ -165,23 +156,19 @@ with tab1:
                 f"Shaking Intensity = Mw {magnitude} / (Distance {distance} + 10)"
             )
 
-# ==========================================
+
 # TAB 2: VISUAL PROFILE
-# ==========================================
 with tab2:
     if not submitted:
-        # Use the same custom arrow or st.info here
-        st.info("👈 Tahmin yaptıktan sonra grafikler görüntülenir.")
+        st.info("🡰 Tahmin yaptıktan sonra grafikler görüntülenir.")
     else:
-        # Create 2 columns for side-by-side graphs
         col_graph1, col_graph2 = st.columns(2)
 
-        # --- GRAPH 1: BUILDING PROFILE (Existing) ---
+        #GRAPH 1: BUILDING PROFILE
         with col_graph1:
             st.subheader("🏢 Bina Profili")
             df_building = pd.DataFrame({
                 "Özellik": ["Bina Yaşı", "Kat Sayısı", "Taban Alanı (100m²)"], 
-                # Dividing area by 100 helps the bars look balanced next to age/floors
                 "Değer": [age, floors, area_m2 / 100] 
             })
 
@@ -193,12 +180,10 @@ with tab2:
             
             st.altair_chart(chart_building, use_container_width=True)
 
-        # --- GRAPH 2: EARTHQUAKE PROFILE (New) ---
+        #GRAPH 2: EARTHQUAKE PROFILE
         with col_graph2:
             st.subheader("Deprem Parametreleri")
-            
-            # We scale Intensity by 10 just to make it visible next to Magnitude
-            # (e.g. 0.45g becomes 4.5 on the chart)
+        
             df_quake = pd.DataFrame({
                 "Parametre": ["Büyüklük (Mw)", "Şiddet (PGA x10)"],
                 "Değer": [magnitude, shaking_intensity * 10]
@@ -212,12 +197,10 @@ with tab2:
 
             st.altair_chart(chart_quake, use_container_width=True)
             
-            # Optional: Add a caption explaining the scaling
             st.caption("*Not: Şiddet (PGA) grafikte görünmesi için 10 ile çarpılmıştır.*")
 
-# ==========================================
+
 # TAB 3: ABOUT
-# ==========================================
 with tab3:
     st.markdown("""
     ### 📌 Hakkında
