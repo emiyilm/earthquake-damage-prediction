@@ -19,6 +19,7 @@ data/*.zip
 # Trained models
 models/*.pkl
 !models/model_features.pkl
+!models/model.pkl
 models/*.h5
 models/*.joblib
 
