@@ -178,7 +178,7 @@ with tab2:
 
         # --- GRAPH 1: BUILDING PROFILE (Existing) ---
         with col_graph1:
-            st.subheader("🏠 Bina Profili")
+            st.subheader("🏢 Bina Profili")
             df_building = pd.DataFrame({
                 "Özellik": ["Bina Yaşı", "Kat Sayısı", "Taban Alanı (100m²)"], 
                 # Dividing area by 100 helps the bars look balanced next to age/floors
