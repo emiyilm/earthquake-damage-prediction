@@ -101,7 +101,7 @@ streamlit run app/app.py
 
 Visual Studio Code açılır ve Welcome ekranından:
 
-Clone Git Repository seçilir ve repo linki girilir:
+Clone Git Repository seçilir ve depo linki girilir:
 
 [earthquake-damage-prediction](https://github.com/hkubra00/earthquake-damage-prediction)
 
