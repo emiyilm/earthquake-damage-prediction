@@ -2,11 +2,11 @@ import os
 import pickle
 import pandas as pd
 import numpy as np
-import lightgbm as lgb
+import os
+import lightgbm as lgb 
 
-# --------------------------------------------------
-# PATHS
-# --------------------------------------------------
+# --- PATHS ---
+# src/predict.py -> (parent) -> models/model_features.pkl
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 PARENT_DIR = os.path.dirname(CURRENT_DIR)
 MODEL_PATH = os.path.join(PARENT_DIR, 'models', 'model.pkl') 
