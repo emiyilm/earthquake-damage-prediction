@@ -124,7 +124,7 @@ tab1, tab2, tab3 = st.tabs(["📊 Tahmin", "📈 Profil", "ℹ️ Hakkında"])
 # ==========================================
 with tab1:
     if not submitted:
-        st.info("👈 Tahmin yapmak için sol menüyü doldurun.")
+        st.info("🡰 Tahmin yapmak için sol menüyü doldurun.")
     else:
         # --- Physics-based intensity ---
         shaking_intensity = magnitude / (distance + 10)
@@ -196,7 +196,7 @@ with tab3:
     **LightGBM tabanlı bir makine öğrenmesi modeli** kullanarak,
     bina özelliklerine göre **deprem hasar seviyesini** tahmin eder.
 
-    #### 🧪 Model Özellikleri
+    #### 📋 Model Özellikleri
     - Fizik tabanlı **shaking intensity** girdisi
     - Veri sızıntısı yok
     - 3 sınıflı hasar tahmini:
@@ -204,7 +204,7 @@ with tab3:
         - 🟠 Orta
         - 🔴 Yüksek
 
-    #### ⚠️ Uyarı
+    #### ⚠ Uyarı
     Bu sistem **karar destek amaçlıdır**, mühendislik raporu yerine geçmez.
     """)
 
