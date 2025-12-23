@@ -51,6 +51,8 @@ icon_base64 = get_img_as_base64(icon_path)
 bg_base64 = get_img_as_base64(bg_path)
 
 bg_css = ""
+
+
 if bg_base64:
     bg_css = f"""
     .stApp {{
@@ -61,7 +63,7 @@ if bg_base64:
     """
 
 icon_html = (
-    f'<img src="data:image/png;base64,{icon_base64}" width="55">'
+    f'<img src="data:image/png;base64,{icon_base64}" width="55" style="border: 2px solid #FFFFFFCC; border-radius: 50%; box-shadow: 0 0 15px #1470b3; padding: 5px; background-color: #042447; vertical-align: middle; margin-right: 15px;">'
     if icon_base64
     else "🏚️"
 )
