@@ -170,21 +170,50 @@ with tab1:
 # ==========================================
 with tab2:
     if not submitted:
-        st.info("Tahmin yaptıktan sonra bina profili görüntülenir.")
+        # Use the same custom arrow or st.info here
+        st.info("👈 Tahmin yaptıktan sonra grafikler görüntülenir.")
     else:
-        df_chart = pd.DataFrame({
-            "Özellik": ["Bina Yaşı", "Kat Sayısı", "Taban Alanı (m²)"],
-            "Değer": [age, floors, area_m2]
-    })
+        # Create 2 columns for side-by-side graphs
+        col_graph1, col_graph2 = st.columns(2)
 
+        # --- GRAPH 1: BUILDING PROFILE (Existing) ---
+        with col_graph1:
+            st.subheader("🏠 Bina Profili")
+            df_building = pd.DataFrame({
+                "Özellik": ["Bina Yaşı", "Kat Sayısı", "Taban Alanı (100m²)"], 
+                # Dividing area by 100 helps the bars look balanced next to age/floors
+                "Değer": [age, floors, area_m2 / 100] 
+            })
 
-        chart = alt.Chart(df_chart).mark_bar().encode(
-            x="Özellik",
-            y="Değer",
-            tooltip=["Özellik", "Değer"]
-        ).properties(height=400)
+            chart_building = alt.Chart(df_building).mark_bar(color='#4c78a8').encode(
+                x=alt.X('Özellik', sort=None),
+                y='Değer',
+                tooltip=["Özellik", "Değer"]
+            ).properties(height=300)
+            
+            st.altair_chart(chart_building, use_container_width=True)
 
-        st.altair_chart(chart, use_container_width=True)
+        # --- GRAPH 2: EARTHQUAKE PROFILE (New) ---
+        with col_graph2:
+            st.subheader("Deprem Parametreleri")
+            
+            # We scale Intensity by 10 just to make it visible next to Magnitude
+            # (e.g. 0.45g becomes 4.5 on the chart)
+            df_quake = pd.DataFrame({
+                "Parametre": ["Büyüklük (Mw)", "Şiddet (PGA x10)"],
+                "Değer": [magnitude, shaking_intensity * 10]
+            })
+
+            chart_quake = alt.Chart(df_quake).mark_bar(color='#e45756').encode(
+                x=alt.X('Parametre', sort=None),
+                y='Değer',
+                tooltip=["Parametre", alt.Tooltip("Değer", format=".2f")]
+            ).properties(height=300)
+
+            st.altair_chart(chart_quake, use_container_width=True)
+            
+            # Optional: Add a caption explaining the scaling
+            st.caption("*Not: Şiddet (PGA) grafikte görünmesi için 10 ile çarpılmıştır.*")
 
 # ==========================================
 # TAB 3: ABOUT
