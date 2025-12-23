@@ -141,14 +141,46 @@ with tab1:
                         st.success(f"## Derece {grade}\n**Düşük/Orta Hasar**")
                 
                 with col2:
-                    st.info("""
-                    **Derece Ölçeği (G1-G5):**
-                    * **G1:** Hasar yok.
-                    * **G2:** Küçük çatlaklar.
-                    * **G3:** Orta seviye yapısal hasar.
-                    * **G4:** Ciddi yapısal çökme riski.
-                    * **G5:** Tamamen yıkım.
-                    """)
+                    # You can change '#2b313e' to any hex color code you like
+                    info_bg_color = "#2b313e" 
+                    border_color = "#4da6ff"  # Optional: light blue accent border
+
+                    st.markdown(f"""
+                    <style>
+                    .info-box {{
+                        background-color: {info_bg_color};
+                        padding: 20px;
+                        border-radius: 10px;
+                        border-left: 5px solid {border_color}; /* Left accent border */
+                        color: white;
+                        font-family: sans-serif;
+                        font-size: 14px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                    }}
+                    .info-title {{
+                        font-weight: bold;
+                        font-size: 16px;
+                        margin-bottom: 10px;
+                        display: block;
+                    }}
+                    .info-list {{
+                        margin: 0;
+                        padding-left: 20px; /* Indent the bullets */
+                        line-height: 1.6;
+                    }}
+                    </style>
+                    
+                    <div class="info-box">
+                        <span class="info-title">ℹ️ Derece Ölçeği (G1-G5):</span>
+                        <ul class="info-list">
+                            <li><b>G1:</b> Hasar yok.</li>
+                            <li><b>G2:</b> Küçük çatlaklar.</li>
+                            <li><b>G3:</b> Orta seviye yapısal hasar.</li>
+                            <li><b>G4:</b> Ciddi yapısal çökme riski.</li>
+                            <li><b>G5:</b> Tamamen yıkım.</li>
+                        </ul>
+                    </div>
+                    """, unsafe_allow_html=True)
 
     else:
         st.info("👈 Lütfen başlamak için yan menüden bina özelliklerini giriniz.")
