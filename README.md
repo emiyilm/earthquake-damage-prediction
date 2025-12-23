@@ -1,12 +1,10 @@
-# eQuakeDamage Deprem Hasar Tahmini Projesi
+# eQuakeDamage: Deprem Hasar Tahmini Projesi
 
 ## Projenin Amacı
 
 Bu çalışmada, bir binanın deprem sonrası hasar seviyesini makine öğrenmesi yöntemleri kullanarak tahmin edebilen bir web tabanlı karar destek sistemi geliştirmek amaçlanmıştır.
 
-Sistem, makine öğrenmesi ile basitleştirilmiş fizik tabanlı bir yaklaşımı birleştiren hibrit bir model yapısına sahiptir.
-
-Bu proje, yalnızca deprem öncesi bina bilgilerine dayanarak makine öğrenmesi modeli kullanarak hasar derecesini (0-4) tahmin etmektedir.
+Bu proje, yalnızca deprem öncesi bina bilgilerine dayanarak makine öğrenmesi modeli kullanarak hasar derecesini (1-5) tahmin etmektedir.
 
 Bu GitHub deposu yalnızca 
 - kod yapısını
@@ -97,13 +95,6 @@ pip install lightgbm
 streamlit run app/app.py
 ```
 
-veya
-
-```
-cd app
-python app.py
-```
-
 ## Kurulum ve Çalıştırma (Visual Studio Code için)
 
 ### 1. Projeyi Bilgisayara Klonlama
@@ -155,13 +146,6 @@ Windows kullanıcıları için ek bir işlem gerekmez.
 ### 4. Modelin Çalıştırılması
 
 Model eğitimi veya uygulama dosyası şu şekilde çalıştırılabilir:
-
-```
-cd app
-python app.py
-```
-
-veya Streamlit arayüzü varsa:
 
 ```
 streamlit run app/app.py
